@@ -58,6 +58,10 @@ CITATION.cff            citation metadata
 | Fig. 4 (greening sites) | `figures/fig_case_study.pdf`; `results/case_study/case_by_acq.csv`, `case_profile.csv`, `case_s2_ndvi_by_year.csv` |
 | Error analysis by LCZ and pixel group | `results/modelling/errors_by_group.csv` |
 | Greening sensitivity analysis | `results/case_sensitivity/` |
+| City-wide dose-response (Section V-D, Fig. 2a-b) | `results/dose_response/`: `att.csv`, `hinge.csv`, `bins_dndvi.csv`, `bins_final_ndvi.csv`, `balance.csv` |
+| Collinearity of NDVI and NDBI (Section IV-B) | `results/importance_check/`: `vif.csv`, `drop_column.csv`, `shap_without_ndbi.csv`, `grouped_permutation.csv`, `effect_ranges.csv` |
+| Green belt, 1986-2025 (Section V-E, Fig. 2c) | `data/green_belt/` (export of `gee/10_green_belt.js`); `results/green_belt/`: `belt_pairs.csv`, `belt_tests.csv`, `belt_adjusted.csv` |
+| Fig. 2 (greening evidence) | `figures/fig_greening_evidence.pdf` (`scripts/13_fig_greening_evidence.py`) |
 | Priority map and decision example (conference version, Section VI-A, Fig. 2) | `figures/fig_priority_map.pdf`; `results/priority/cells.csv`, `districts.csv`, `scenario_cells.csv`, `run_info.json`, `notes.txt` |
 
 ## Running the pipeline
@@ -77,6 +81,7 @@ Paste each script into the [Earth Engine Code Editor](https://code.earthengine.g
 | `07_modis_daily_city.js` | daily city-mean MODIS LST, used to flag unrepresentative scenes |
 | `08_case_sites.js` | first greening export: sites and distant controls, 2013–2025 (sensitivity analysis) |
 | `09_case_rings.js` | main greening export: sites, 0–960 m rings and distant controls, 2013–2026, plus yearly Sentinel-2 NDVI |
+| `10_green_belt.js` | green belt: cohorts of belt pixels by the period in which NDVI rose, stable-steppe control, class means per Landsat 5/7/8/9 acquisition, 1986–2025 |
 
 ### 2. Python
 
@@ -109,6 +114,16 @@ python scripts/09_priority_map.py out/astana_dataset.parquet out/priority --grou
        --districts data/astana_districts.geojson --name-field name_std
 #   redraw the figure only:  python scripts/09_priority_map.py x out/priority --plot-only \
 #                            --districts data/astana_districts.geojson --name-field name_std
+
+# city-wide dose-response of LST to NDVI and albedo change (difference-in-differences, matched controls)
+python scripts/10_ndvi_dose_response.py out/astana_dataset.parquet out/dose_response --cells results/priority/cells.csv
+# collinearity of NDVI and NDBI: grouped permutation, drop-column, ALE and PDP on the spatial folds of 04
+python scripts/11_importance_collinearity.py out/astana_dataset.parquet out/feature_groups.json out/importance_check
+# green belt against stable steppe, 1986-2025 (needs the export of gee/10_green_belt.js in data/green_belt/)
+python scripts/12_green_belt.py data/green_belt/astana_green_belt_acq.csv data/green_belt/astana_green_belt_totals.csv \
+       out/green_belt --min-valid 0.5 --boot 5000 --seed 42
+# figure of the city-wide and green belt results (reads the two output folders above)
+python scripts/13_fig_greening_evidence.py out/dose_response out/green_belt out/figures
 ```
 
 Each script prints its options with `-h`. `scripts/tools/peek_dataset.py` writes small CSV and text summaries of the parquet file for inspection.

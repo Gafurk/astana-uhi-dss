@@ -1,0 +1,16 @@
+analysis,covariate,smd_before,smd_after
+greening,N0,-0.145,0.011
+greening,B0,0.165,0.032
+greening,A0,0.149,0.014
+greening,ELEV,-0.301,0.002
+greening,DIST_WATER_M,-0.145,0.008
+loss,N0,1.045,0.105
+loss,B0,-0.55,0.031
+loss,A0,0.074,-0.015
+loss,ELEV,-0.251,-0.023
+loss,DIST_WATER_M,-0.101,0.01
+albedo,N0,-0.629,-0.025
+albedo,B0,0.39,0.017
+albedo,A0,0.017,-0.034
+albedo,ELEV,0.117,0.015
+albedo,DIST_WATER_M,-0.193,0.0

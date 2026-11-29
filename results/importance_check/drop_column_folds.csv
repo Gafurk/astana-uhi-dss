@@ -1,0 +1,41 @@
+model,fold,variant,mae,mae_increase
+rf,spatial_f1,full,1.91921,0.0
+rf,spatial_f1,without NDBI,2.01653,0.09732
+rf,spatial_f1,without NDVI,1.94734,0.02813
+rf,spatial_f1,without NDVI and NDBI,2.29752,0.37831
+xgb,spatial_f1,full,1.94612,0.0
+xgb,spatial_f1,without NDBI,2.02548,0.07936
+xgb,spatial_f1,without NDVI,1.96439,0.01827
+xgb,spatial_f1,without NDVI and NDBI,2.3118,0.36567
+rf,spatial_f2,full,1.91288,0.0
+rf,spatial_f2,without NDBI,1.99662,0.08374
+rf,spatial_f2,without NDVI,1.93326,0.02038
+rf,spatial_f2,without NDVI and NDBI,2.22891,0.31603
+xgb,spatial_f2,full,1.9255,0.0
+xgb,spatial_f2,without NDBI,2.00297,0.07747
+xgb,spatial_f2,without NDVI,1.93709,0.01159
+xgb,spatial_f2,without NDVI and NDBI,2.24097,0.31547
+rf,spatial_f3,full,1.9185,0.0
+rf,spatial_f3,without NDBI,2.02933,0.11083
+rf,spatial_f3,without NDVI,1.94275,0.02425
+rf,spatial_f3,without NDVI and NDBI,2.34261,0.42411
+xgb,spatial_f3,full,1.92747,0.0
+xgb,spatial_f3,without NDBI,2.01871,0.09124
+xgb,spatial_f3,without NDVI,1.94028,0.01281
+xgb,spatial_f3,without NDVI and NDBI,2.33484,0.40737
+rf,spatial_f4,full,1.93935,0.0
+rf,spatial_f4,without NDBI,2.03768,0.09833
+rf,spatial_f4,without NDVI,1.96428,0.02493
+rf,spatial_f4,without NDVI and NDBI,2.27496,0.3356
+xgb,spatial_f4,full,1.95237,0.0
+xgb,spatial_f4,without NDBI,2.04935,0.09698
+xgb,spatial_f4,without NDVI,1.96734,0.01497
+xgb,spatial_f4,without NDVI and NDBI,2.28214,0.32977
+rf,spatial_f5,full,1.9948,0.0
+rf,spatial_f5,without NDBI,2.09372,0.09892
+rf,spatial_f5,without NDVI,2.01801,0.02321
+rf,spatial_f5,without NDVI and NDBI,2.3927,0.3979
+xgb,spatial_f5,full,2.00582,0.0
+xgb,spatial_f5,without NDBI,2.09284,0.08702
+xgb,spatial_f5,without NDVI,2.02387,0.01805
+xgb,spatial_f5,without NDVI and NDBI,2.39821,0.39239

@@ -1,0 +1,52 @@
+{
+  "parquet": "out/dose_response/astana_dataset.parquet",
+  "out": "out/dose_response",
+  "cells": "results/priority/cells.csv",
+  "scope": "city",
+  "early": [
+    2013,
+    2016
+  ],
+  "late": [
+    2021,
+    2025
+  ],
+  "min_acq": 3,
+  "max_water": 0.2,
+  "treat": 0.1,
+  "stable": 0.05,
+  "treat_alb": 0.02,
+  "stable_alb": 0.01,
+  "k": 5,
+  "radius_km": 3.0,
+  "caliper": 1.0,
+  "boot": 1000,
+  "seed": 42,
+  "quick": false,
+  "n_pixels": 36016,
+  "n_greening": 3526,
+  "n_loss": 5508,
+  "n_albedo": 716,
+  "hinge": {
+    "n": 3526,
+    "blocks": 34,
+    "tau": 0.23,
+    "tau_lo": 0.17,
+    "tau_hi": 0.27,
+    "a_below": -0.00798847320550228,
+    "a_lo": -0.1902483481315618,
+    "a_hi": 0.2772398833698953,
+    "b_above_per_0.1": -0.19997241772286337,
+    "b_lo": -0.27020099450230267,
+    "b_hi": -0.1428153888708767,
+    "dBIC_hinge_minus_linear": 6.279316975532424,
+    "threshold_model_free": 0.3,
+    "slope_dNDVI_per_0.1": -0.36318967813278824,
+    "slope_lo": -0.4401879629697694,
+    "slope_hi": -0.27508672485258007,
+    "slope_albedo_per_0.01": -0.1062482200751111,
+    "slope_alb_lo": -0.1595986206588571,
+    "slope_alb_hi": 0.0910438651600755
+  },
+  "runtime_min": 0.2
+}

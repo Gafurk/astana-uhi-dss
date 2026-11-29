@@ -1,0 +1,8 @@
+{
+  "acq_csv": "data/green_belt/astana_green_belt_acq.csv",
+  "totals_csv": "data/green_belt/astana_green_belt_totals.csv",
+  "out": "out/green_belt",
+  "min_valid": 0.5,
+  "boot": 5000,
+  "seed": 42
+}

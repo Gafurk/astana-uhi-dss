@@ -1,0 +1,101 @@
+model,fold,group,n_cols,mae_increase
+rf,spatial_f1,ELEV,1,0.07952
+rf,spatial_f1,POP_DENS,1,0.24035
+rf,spatial_f1,DIST_WATER_M,1,0.16532
+rf,spatial_f1,DIST_GREEN_M,1,0.09564
+rf,spatial_f1,LOO_NDVI,1,0.15993
+rf,spatial_f1,LOO_NDBI,1,0.58995
+rf,spatial_f1,LOO_ALBEDO,1,0.18048
+rf,spatial_f1,NDVI+NDBI,2,0.75808
+rf,spatial_f1,surface (NDVI+NDBI+albedo),3,1.0054
+rf,spatial_f1,structural,4,0.62141
+xgb,spatial_f1,ELEV,1,0.11331
+xgb,spatial_f1,POP_DENS,1,0.21205
+xgb,spatial_f1,DIST_WATER_M,1,0.21227
+xgb,spatial_f1,DIST_GREEN_M,1,0.18428
+xgb,spatial_f1,LOO_NDVI,1,0.16917
+xgb,spatial_f1,LOO_NDBI,1,0.56082
+xgb,spatial_f1,LOO_ALBEDO,1,0.18523
+xgb,spatial_f1,NDVI+NDBI,2,0.681
+xgb,spatial_f1,surface (NDVI+NDBI+albedo),3,0.90705
+xgb,spatial_f1,structural,4,0.68485
+rf,spatial_f2,ELEV,1,0.0859
+rf,spatial_f2,POP_DENS,1,0.17853
+rf,spatial_f2,DIST_WATER_M,1,0.10914
+rf,spatial_f2,DIST_GREEN_M,1,0.09251
+rf,spatial_f2,LOO_NDVI,1,0.09127
+rf,spatial_f2,LOO_NDBI,1,0.54232
+rf,spatial_f2,LOO_ALBEDO,1,0.11152
+rf,spatial_f2,NDVI+NDBI,2,0.65232
+rf,spatial_f2,surface (NDVI+NDBI+albedo),3,0.78416
+rf,spatial_f2,structural,4,0.4764
+xgb,spatial_f2,ELEV,1,0.13115
+xgb,spatial_f2,POP_DENS,1,0.17677
+xgb,spatial_f2,DIST_WATER_M,1,0.13433
+xgb,spatial_f2,DIST_GREEN_M,1,0.13775
+xgb,spatial_f2,LOO_NDVI,1,0.10147
+xgb,spatial_f2,LOO_NDBI,1,0.58657
+xgb,spatial_f2,LOO_ALBEDO,1,0.12128
+xgb,spatial_f2,NDVI+NDBI,2,0.62109
+xgb,spatial_f2,surface (NDVI+NDBI+albedo),3,0.7378
+xgb,spatial_f2,structural,4,0.54079
+rf,spatial_f3,ELEV,1,0.06574
+rf,spatial_f3,POP_DENS,1,0.17208
+rf,spatial_f3,DIST_WATER_M,1,0.08879
+rf,spatial_f3,DIST_GREEN_M,1,0.07596
+rf,spatial_f3,LOO_NDVI,1,0.08866
+rf,spatial_f3,LOO_NDBI,1,0.64852
+rf,spatial_f3,LOO_ALBEDO,1,0.07662
+rf,spatial_f3,NDVI+NDBI,2,0.75974
+rf,spatial_f3,surface (NDVI+NDBI+albedo),3,0.82587
+rf,spatial_f3,structural,4,0.44848
+xgb,spatial_f3,ELEV,1,0.08758
+xgb,spatial_f3,POP_DENS,1,0.20609
+xgb,spatial_f3,DIST_WATER_M,1,0.1099
+xgb,spatial_f3,DIST_GREEN_M,1,0.11405
+xgb,spatial_f3,LOO_NDVI,1,0.10118
+xgb,spatial_f3,LOO_NDBI,1,0.69297
+xgb,spatial_f3,LOO_ALBEDO,1,0.08455
+xgb,spatial_f3,NDVI+NDBI,2,0.7223
+xgb,spatial_f3,surface (NDVI+NDBI+albedo),3,0.7799
+xgb,spatial_f3,structural,4,0.46023
+rf,spatial_f4,ELEV,1,0.04437
+rf,spatial_f4,POP_DENS,1,0.18542
+rf,spatial_f4,DIST_WATER_M,1,0.12713
+rf,spatial_f4,DIST_GREEN_M,1,0.09353
+rf,spatial_f4,LOO_NDVI,1,0.119
+rf,spatial_f4,LOO_NDBI,1,0.6279
+rf,spatial_f4,LOO_ALBEDO,1,0.12409
+rf,spatial_f4,NDVI+NDBI,2,0.72339
+rf,spatial_f4,surface (NDVI+NDBI+albedo),3,0.84669
+rf,spatial_f4,structural,4,0.46533
+xgb,spatial_f4,ELEV,1,0.05368
+xgb,spatial_f4,POP_DENS,1,0.19046
+xgb,spatial_f4,DIST_WATER_M,1,0.15915
+xgb,spatial_f4,DIST_GREEN_M,1,0.15045
+xgb,spatial_f4,LOO_NDVI,1,0.15236
+xgb,spatial_f4,LOO_NDBI,1,0.72458
+xgb,spatial_f4,LOO_ALBEDO,1,0.12883
+xgb,spatial_f4,NDVI+NDBI,2,0.70954
+xgb,spatial_f4,surface (NDVI+NDBI+albedo),3,0.81933
+xgb,spatial_f4,structural,4,0.49305
+rf,spatial_f5,ELEV,1,0.06509
+rf,spatial_f5,POP_DENS,1,0.14776
+rf,spatial_f5,DIST_WATER_M,1,0.1239
+rf,spatial_f5,DIST_GREEN_M,1,0.08573
+rf,spatial_f5,LOO_NDVI,1,0.0876
+rf,spatial_f5,LOO_NDBI,1,0.6283
+rf,spatial_f5,LOO_ALBEDO,1,0.11286
+rf,spatial_f5,NDVI+NDBI,2,0.70128
+rf,spatial_f5,surface (NDVI+NDBI+albedo),3,0.84167
+rf,spatial_f5,structural,4,0.41973
+xgb,spatial_f5,ELEV,1,0.09309
+xgb,spatial_f5,POP_DENS,1,0.17294
+xgb,spatial_f5,DIST_WATER_M,1,0.15266
+xgb,spatial_f5,DIST_GREEN_M,1,0.10672
+xgb,spatial_f5,LOO_NDVI,1,0.10632
+xgb,spatial_f5,LOO_NDBI,1,0.69223
+xgb,spatial_f5,LOO_ALBEDO,1,0.12309
+xgb,spatial_f5,NDVI+NDBI,2,0.66021
+xgb,spatial_f5,surface (NDVI+NDBI+albedo),3,0.78996
+xgb,spatial_f5,structural,4,0.46691

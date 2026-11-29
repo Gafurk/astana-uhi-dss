@@ -1,0 +1,9 @@
+model,variant,mae,mae_increase,sd_folds,folds_worse
+rf,full,1.9369,0.0,0.0,0
+rf,without NDBI,2.0348,0.0978,0.0096,5
+rf,without NDVI,1.9611,0.0242,0.0028,5
+rf,without NDVI and NDBI,2.3073,0.3704,0.0444,5
+xgb,full,1.9515,0.0,0.0,0
+xgb,without NDBI,2.0379,0.0864,0.0081,5
+xgb,without NDVI,1.9666,0.0151,0.003,5
+xgb,without NDVI and NDBI,2.3136,0.3621,0.0394,5

@@ -1,0 +1,2 @@
+n,blocks,tau,tau_lo,tau_hi,a_below,a_lo,a_hi,b_above_per_0.1,b_lo,b_hi,dBIC_hinge_minus_linear,threshold_model_free,slope_dNDVI_per_0.1,slope_lo,slope_hi,slope_albedo_per_0.01,slope_alb_lo,slope_alb_hi
+3526,34,0.23,0.17,0.27,-0.008,-0.1902,0.2772,-0.2,-0.2702,-0.1428,6.2793,0.3,-0.3632,-0.4402,-0.2751,-0.1062,-0.1596,0.091

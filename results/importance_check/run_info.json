@@ -1,0 +1,33 @@
+{
+  "parquet": "out/dose_response/astana_dataset.parquet",
+  "groups": "out/dose_response/feature_groups.json",
+  "out": "out/dose_response/importance_check",
+  "folds": 5,
+  "test_years": [
+    2024,
+    2025
+  ],
+  "models": [
+    "rf",
+    "xgb"
+  ],
+  "max_train": 300000,
+  "max_test": 150000,
+  "n_eval": 20000,
+  "repeats": 5,
+  "no_drop": false,
+  "seed": 42,
+  "quick": false,
+  "features": [
+    "ELEV",
+    "POP_DENS",
+    "DIST_WATER_M",
+    "DIST_GREEN_M",
+    "LOO_NDVI",
+    "LOO_NDBI",
+    "LOO_ALBEDO"
+  ],
+  "runtime_min": 16.1,
+  "pearson_ndvi_ndbi": -0.6167201673084343,
+  "spearman_ndvi_ndbi": -0.5984856802931032
+}
