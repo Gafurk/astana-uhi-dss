@@ -35,8 +35,11 @@ Steps
      renormalised. Robust priority cell = top decile of PI in at least 90 % of the runs.
   4. Candidate measure per cell (fixed rule):
        NDVI fell by more than 0.1 between 2013-2016 and the recent period -> restore vegetation;
-       else median distance to green space > 500 m and NDVI below the median of all cells
+       else median distance to green space > 500 m and NDVI below the park threshold
                                                                          -> new consolidated park;
+     Park threshold: with --dose-hinge, the NDVI from which greening began to cool in the city-wide
+     dose-response (threshold_model_free in hinge.csv of 10_ndvi_dose_response.py); with --park-ndvi,
+     a fixed value; otherwise the median NDVI of all cells (the earlier version).
        else                                                              -> cool roofs and pavements.
   5. Decision example: random forest with the hyperparameters of 04 (main predictors, 300 trees;
      about 1.3 GB of memory), trained on --max-train records of all years, run on the built-up
@@ -198,6 +201,9 @@ def main():
     ap.add_argument("--min-pixels", type=int, default=15)
     ap.add_argument("--mc", type=int, default=1000)
     ap.add_argument("--albedo-delta", type=float, default=0.05)
+    ap.add_argument("--dose-hinge", default=None,
+                    help="hinge.csv of 10_ndvi_dose_response.py: park threshold = threshold_model_free")
+    ap.add_argument("--park-ndvi", type=float, default=None, help="fixed park threshold (overrides the median)")
     ap.add_argument("--max-train", type=int, default=300_000)
     ap.add_argument("--trees", type=int, default=300)
     ap.add_argument("--seed", type=int, default=42)
@@ -300,8 +306,15 @@ def main():
 
     # ---------------------------------------------------------------- 4. measure rule
     ndvi_med = cells["ndvi"].median()
+    if a.dose_hinge:
+        park_ndvi, park_src = float(pd.read_csv(a.dose_hinge)["threshold_model_free"].iloc[0]), "dose-response"
+    elif a.park_ndvi is not None:
+        park_ndvi, park_src = a.park_ndvi, "fixed"
+    else:
+        park_ndvi, park_src = ndvi_med, "median of cells"
+    log(f"park threshold NDVI {park_ndvi:.3f} ({park_src}); median NDVI of cells {ndvi_med:.3f}")
     cells["measure"] = np.where(cells["ndvi_change"] < -0.1, "restore",
-                                np.where((cells["green_m"] > 500) & (cells["ndvi"] < ndvi_med), "park", "cool"))
+                                np.where((cells["green_m"] > 500) & (cells["ndvi"] < park_ndvi), "park", "cool"))
 
     # ---------------------------------------------------------------- 5. scenarios
     from sklearn.ensemble import RandomForestRegressor
@@ -348,6 +361,10 @@ def main():
         ds["robust_share"] = ds["robust"] / ds["cells"]
         ds.to_csv(out / "districts.csv")
         log("\n" + ds.round(3).to_string())
+        log("robust cells by district and measure:\n" +
+            pd.crosstab(cells.loc[cells["robust"], "district"], cells.loc[cells["robust"], "measure"]).to_string())
+        log("robust cells, mean NDVI and distance to green space by district:\n" +
+            cells[cells["robust"]].groupby("district")[["ndvi", "green_m"]].mean().round(3).to_string())
     else:
         ds = pd.DataFrame()
 
@@ -384,6 +401,7 @@ def main():
         "ScenGreen": sgn(ts["d_green"].mean()), "ScenGreenRange": rng_txt(ts["d_green"]),
         "ScenCoolAll": sgn(scen["d_cool"].mean()), "ScenGreenAll": sgn(scen["d_green"].mean()),
         "AlbDelta": f"{a.albedo_delta:.2f}",
+        "PParkNDVI": f2(park_ndvi), "PNDVIMedian": f2(ndvi_med),
     }
     dsi = ds.drop(index="outside", errors="ignore") if len(ds) else ds
     if len(dsi):
@@ -401,7 +419,8 @@ def main():
     plot_map(cells, districts, out, a.cell_km, cxy)
 
     info = {k: getattr(a, k) for k in vars(a)}
-    info.update({"features": feats, "n_cells": int(len(cells)), "n_robust": int(len(r)),
+    info.update({"park_ndvi": park_ndvi, "park_ndvi_source": park_src, "ndvi_median_cells": float(ndvi_med),
+                 "features": feats, "n_cells": int(len(cells)), "n_robust": int(len(r)),
                  "median_spearman": float(np.median(rho)), "veg_profile": veg.round(4).to_dict(),
                  "runtime_min": round((time.time() - t0) / 60, 1)})
     (out / "run_info.json").write_text(json.dumps(info, indent=2, default=str), encoding="utf-8")
